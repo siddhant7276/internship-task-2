@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Stopwatch - Timer & Lap Counter</title>
+    <link rel="stylesheet" href="stopwatch-styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>⏱️ Stopwatch</h1>
+            <p class="subtitle">Precision Time Tracking</p>
+        </header>
+
+        <!-- Main Stopwatch Display -->
+        <div class="stopwatch-card">
+            <div class="time-display" id="timeDisplay">
+                <span class="hours">00</span>
+                <span class="separator">:</span>
+                <span class="minutes">00</span>
+                <span class="separator">:</span>
+                <span class="seconds">00</span>
+                <span class="separator">.</span>
+                <span class="milliseconds">00</span>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button class="btn btn-start" id="startBtn" onclick="startStop()">
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-text">Start</span>
+                </button>
+                <button class="btn btn-lap" id="lapBtn" onclick="recordLap()" disabled>
+                    <span class="btn-icon">🏁</span>
+                    <span class="btn-text">Lap</span>
+                </button>
+                <button class="btn btn-reset" id="resetBtn" onclick="reset()">
+                    <span class="btn-icon">↻</span>
+                    <span class="btn-text">Reset</span>
+                </button>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats" id="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Laps</span>
+                    <span class="stat-value" id="totalLaps">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Fastest Lap</span>
+                    <span class="stat-value" id="fastestLap">--:--:--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Slowest Lap</span>
+                    <span class="stat-value" id="slowestLap">--:--:--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Average Lap</span>
+                    <span class="stat-value" id="averageLap">--:--:--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lap Times Section -->
+        <div class="laps-section" id="lapsSection">
+            <div class="laps-header">
+                <h2>Lap Times</h2>
+                <button class="btn-clear" id="clearLapsBtn" onclick="clearLaps()">
+                    Clear All
+                </button>
+            </div>
+            <div class="laps-container" id="lapsContainer">
+                <div class="no-laps" id="noLaps">
+                    <div class="no-laps-icon">🏁</div>
+                    <p>No laps recorded yet</p>
+                    <p class="no-laps-hint">Click "Lap" button to record lap times</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ for precision timing</p>
+        </footer>
+    </div>
+
+    <!-- Sound Toggle -->
+    <div class="sound-toggle" onclick="toggleSound()">
+        <span id="soundIcon">🔊</span>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
+    </div>
+
+    <script src="stopwatch-script.js"></script>
+</body>
+</html>
